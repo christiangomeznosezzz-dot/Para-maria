@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Para María</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #170307; /* Fondo oscuro similar a la obra original */
+      color: #fff3f5;
+      font-family: 'Georgia', serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-x: hidden;
+      padding: 20px 14px;
+      position: relative;
+    }
+
+    /* Contenedor de la ilustración */
+    .tarjeta {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 420px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Caja de la ilustración para que sea igual a la original */
+    .contenedor-ilustracion {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      aspect-ratio: 3 / 4; /* Proporción vertical */
+      margin: 0 auto 12px auto;
+      
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: center;
+    }.contenedor-ilustracion img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+
+    /* Efectos de Brillo Rojo Pulsante sobre los puntos del corazón */
+    .brillo-rojo {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, rgba(255, 30, 66, 0.25) 0%, transparent 70%);
+      mix-blend-mode: screen;
+      pointer-events: none;
+      animation: latidoBrillo 3s ease-in-out infinite;
+    }
+
+    /* Pequeñas partículas de luz roja (luces que brillan) */
+    .particula {
+      position: absolute;
+      background: #ff3b5c;
+      border-radius: 50%;
+      pointer-events: none;
+      box-shadow: 0 0 8px #ff1e42, 0 0 15px #ff1e42;
+      animation: parpadeoParticula 2s infinite ease-in-out;
+    }
+
+    /* Reemplazo de la ficha: Colocamos una Reina de ajedrez muy detallada */
+    .reina-blanca {
+      position: absolute;
+      top: 51%; /* Ajustado para que quede perfecto sobre la del centro */
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 15%; /* Tamaño adecuado para que tape al rey pero mantenga el estilo */
+      height: auto;
+      filter: drop-shadow(0 0 8px rgba(255,255,255,0.6));
+    }
+
+    /* Florecitas flotantes por toda la pantalla */
+    .flor {
+      position: fixed;
+      pointer-events: none;
+      opacity: 0.85;
+      animation: flotarFlor linear infinite;
+      z-index: 1;
+      filter: drop-shadow(0 0 6px rgba(255, 182, 193, 0.45));
+    }
+
+    @keyframes flotarFlor {
+      0% {
+        transform: translateY(105vh) rotate(0deg) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.9;
+      }
+      85% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-12vh) rotate(360deg) scale(1.1);
+        opacity: 0;
+      }
+    }
+
+    /* El mensaje emotivo de abajo */
+    .mensaje {
+      font-size: clamp(1.35rem, 5.5vw, 1.85rem);
+      line-height: 1.35;
+      color: #ffe6ea;
+      text-shadow: 0 0 12px rgba(255, 77, 109, 0.65), 0 0 24px rgba(255, 25, 65, 0.35);
+      padding: 6px 12px;
+      animation: latidoTexto 3s ease-in-out infinite;
+    }
+
+    .nombre {
+      display: block;
+      margin-top: 4px;
+      font-weight: bold;
+      letter-spacing: 0.5px;
+      color: #ff9eb0;
+    }
+
+    /* Animaciones */
+    @keyframes latidoBrillo {
+  0%, 100% {
+    opacity: 0.92;
+    transform: scale(1);
+    filter: brightness(0.95) contrast(1.1) drop-shadow(0 0 6px rgba(255, 30, 70, 0.3));
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.035);
+    filter: brightness(1.35) contrast(1.25) drop-shadow(0 0 18px rgba(255, 40, 85, 0.85));
+  }
+}
+
+
+    @keyframes parpadeoParticula {
+      0%, 100% { opacity: 0.2; transform: scale(0.8); }
+      50% { opacity: 1; transform: scale(1.3); }
+    }
+
+    @keyframes latidoTexto {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+    }.contenedor-ilustracion {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contenedor-ilustracion img {
+  width: 290px;
+  max-width: 85vw;
+  height: auto;
+  mix-blend-mode: screen;
+  -webkit-mask-image: radial-gradient(circle, black 55%, transparent 95%);
+  mask-image: radial-gradient(circle, black 55%, transparent 95%);
+  animation: latidoBrillo 3.2s ease-in-out infinite;
+}
+
+  </style>
+</head>
+<body>
+
+  <div class="tarjeta">
+    <div class="contenedor-ilustracion">
+      <!-- Capa para el brillo del corazón -->
+      <div class="brillo-rojo"></div>
+      <img src="https://i.imgur.com/dur8CWV.png" alt="Reina de ajedrez">
+
+      <!-- Ficha de la Reina detallada e integrada en el medio -->
+      
+
+      <!-- Luces rojas que van a brillar por el corazón -->
+      <div class="particula" style="top: 30%; left: 45%; width: 3px; height: 3px; animation-delay: 0s;"></div>
+      <div class="particula" style="top: 45%; left: 32%; width: 4px; height: 4px; animation-delay: 0.5s;"></div>
+      <div class="particula" style="top: 60%; left: 62%; width: 3px; height: 3px; animation-delay: 1.2s;"></div>
+      <div class="particula" style="top: 38%; left: 58%; width: 5px; height: 5px; animation-delay: 0.8s;"></div>
+      <div class="particula" style="top: 68%; left: 42%; width: 4px; height: 4px; animation-delay: 1.5s;"></div>
+      <div class="particula" style="top: 52%; left: 35%; width: 3px; height: 3px; animation-delay: 0.3s;"></div>
+      <div class="particula" style="top: 25%; left: 52%; width: 4px; height: 4px; animation-delay: 1s;"></div>
+    </div>
+
+    <p class="mensaje">
+      Eres la reina de mi corazón
+      <span class="nombre">María</span>
+    </p>
+  </div>
+
+  <script>
+    // Generar florecitas pequeñas flotando con un tono muy suave y tierno
+    function crearFlorecitas() {
+      const coloresPetalos = ["#ffb3c1", "#ff8fab", "#ffd6e0", "#ffe5ec"];
+      const cantidadFlores = 16;
+
+      for (let i = 0; i < cantidadFlores; i++) {
+        const svgNS = "http://www.w3.org/2000/svg";
+        const svg = document.createElementNS(svgNS, "svg");
+        const tamano = 16 + Math.random() * 12;
+        const petaloColor = coloresPetalos[i % coloresPetalos.length];
+
+        svg.setAttribute("width", tamano);
+        svg.setAttribute("height", tamano);
+        svg.setAttribute("viewBox", "0 0 36 36");
+        svg.classList.add("flor");
+
+        svg.style.left = `${Math.random() * 92}%`;
+        const duracion = 10 + Math.random() * 8;
+        svg.style.animationDuration = `${duracion}s`;
+        svg.style.animationDelay = `${-Math.random() * duracion}s`;
+
+        // 5 pétalos ilustrados
+        const angulos = [0, 72, 144, 216, 288];
+        angulos.forEach(ang => {
+          const rad = (ang * Math.PI) / 180;
+          const cx = 18 + Math.cos(rad) * 7.5;
+          const cy = 18 + Math.sin(rad) * 7.5;
+
+          const petalo = document.createElementNS(svgNS, "circle");
+          petalo.setAttribute("cx", cx);
+          petalo.setAttribute("cy", cy);
+          petalo.setAttribute("r", "6");
+          petalo.setAttribute("fill", petaloColor);
+          svg.appendChild(petalo);
+        });
+
+        // Centro amarillo de la flor
+        const centro = document.createElementNS(svgNS, "circle");
+        centro.setAttribute("cx", "18");
+        centro.setAttribute("cy", "18");
+        centro.setAttribute("r", "4");
+        centro.setAttribute("fill", "#ffe066");
+        svg.appendChild(centro);
+
+        document.body.appendChild(svg);
+      }
+    }
+
+    crearFlorecitas();
+  </script>
+</body>
+</html>
